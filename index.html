@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LRU Cache Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>LRU Cache Visualizer</h1>
+        </header>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="controls glass-panel">
+                    <h3>Controls</h3>
+                    <div class="input-group">
+                        <label>Capacity</label>
+                        <div class="row">
+                            <input type="number" id="capacityInput" value="4" min="1" max="10">
+                            <button id="setCapacityBtn" class="btn secondary">Set</button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Key</label>
+                        <input type="number" id="keyInput" placeholder="Enter key (e.g. 1)">
+                    </div>
+                    <div class="input-group">
+                        <label>Value</label>
+                        <input type="text" id="valueInput" placeholder="Enter value (e.g. 'A')">
+                    </div>
+                    <div class="action-buttons">
+                        <button id="putBtn" class="btn primary">PUT</button>
+                        <button id="getBtn" class="btn primary">GET</button>
+                        <button id="delBtn" class="btn danger">DELETE</button>
+                    </div>
+                    <div class="stats">
+                        <p>Hits: <span id="hitsCount">0</span></p>
+                        <p>Misses: <span id="missesCount">0</span></p>
+                    </div>
+                </div>
+
+                <div class="logs glass-panel">
+                    <h3>System Logs</h3>
+                    <ul id="logList"></ul>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="visualization glass-panel">
+                    <div class="viz-header">
+                        <h3>Doubly Linked List (MRU to LRU)</h3>
+                        <span id="capacityStatus" class="badge">0 / 4</span>
+                    </div>
+                    <div class="linked-list-container" id="linkedListContainer">
+                        <!-- Nodes will be injected here -->
+                    </div>
+
+                    <h3 class="mt-4">Hash Map (Separate Chaining)</h3>
+                    <div class="hash-map-container" id="hashMapContainer">
+                        <!-- Hash map buckets will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
